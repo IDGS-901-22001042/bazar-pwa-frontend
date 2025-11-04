@@ -1,0 +1,451 @@
+/* src/index.css (Versión "Alegre" y Mejorada) */
+
+/* --- 1. Definición de la Paleta de Colores --- */
+:root {
+  color-scheme: light;
+
+  /* Colores Principales */
+  --color-primary: #6A67F6; /* Un púrpura/índigo más vibrante */
+  --color-primary-hover: #5A57E2; 
+  --color-secondary: #FFD23F; /* Amarillo brillante para acentos/estrellas */
+  --color-accent: #3EC1D3; /* Turquesa para botones de compartir o secundarios */
+  
+  /* Colores de Estado */
+  --color-success: #1CC78E; /* Verde esmeralda para éxito */
+  --color-success-hover: #17A97B;
+  --color-error: #FF6B6B; /* Rojo vibrante */
+  --color-info: #5BC0DE; /* Azul claro para información */
+  
+  /* Colores de Texto */
+  --color-text-base: #34495E; /* Gris oscuro para legibilidad */
+  --color-text-muted: #7F8C8D; /* Gris medio */
+  --color-text-heading: #2C3E50; /* Gris muy oscuro para títulos */
+  
+  /* Colores de Fondo y Superficie */
+  --color-bg: #F0F2F5; /* Fondo general, gris muy claro y cálido */
+  --color-surface: #ffffff; /* Fondo de tarjetas */
+  --color-border: #E0E4E8; /* Borde sutil */
+  
+  /* Sombras y Bordes */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada pero suave */
+  --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.12);
+  --border-radius-md: 10px;
+  --border-radius-lg: 16px; 
+}
+
+/* --- 2. Estilos Globales y Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif; /* Usaremos Poppins para un look más moderno */
+  line-height: 1.6;
+  font-weight: 400;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-base);
+}
+
+/* Para usar Poppins, añade esto en tu index.html o como import de Google Fonts */
+/* <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> */
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem; 
+}
+
+.page {
+  padding: 1.5rem 1rem;
+  min-height: calc(100vh - 3rem); /* Para que los estados vacíos llenen la pantalla */
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 3. Estilos de Elementos Globales (Botones, Inputs) --- */
+button, .btn {
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  text-decoration: none; /* Para los Link que se ven como botón */
+  display: inline-flex; /* Para alinear íconos con texto */
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* Espacio entre ícono y texto */
+}
+button:active, .btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--color-accent);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover {
+  background-color: #35A6B8;
+  box-shadow: var(--shadow-md);
+}
+
+input[type="search"] {
+  font-size: 1.1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-base);
+  box-shadow: var(--shadow-sm);
+}
+input[type="search"]:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(106, 103, 246, 0.2);
+}
+
+/* --- 4. Estados de Carga, Vacío y Error --- */
+.loading-state, .empty-state, .error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1; /* Para que ocupen todo el espacio disponible */
+  text-align: center;
+  padding: 2rem;
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin: 2rem 0;
+}
+
+.loading-icon, .empty-icon {
+  font-size: 4rem; /* Iconos grandes */
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  animation: pulse 1.5s infinite ease-in-out; /* Animación sutil */
+}
+.empty-icon {
+  color: var(--color-accent);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.error-state .error-message {
+  color: var(--color-error);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+.empty-state p, .loading-state p {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* --- 5. Estilos por Página --- */
+
+/* --- Página de Inicio --- */
+.home-page {
+  text-align: center;
+  padding-top: 4rem;
+  max-width: 600px;
+  margin: 0 auto;
+  justify-content: center; /* Centrar el contenido verticalmente */
+}
+.home-page h1 {
+  color: var(--color-text-heading);
+  font-weight: 700;
+  font-size: 2.8rem; /* Título un poco más grande */
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.search-form {
+  display: flex;
+  width: 100%;
+}
+.search-form input[type="search"] {
+  flex-grow: 1;
+  border-radius: var(--border-radius-md) 0 0 var(--border-radius-md);
+}
+.search-form button {
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+}
+
+
+/* --- Página de Resultados --- */
+.results-page h2 {
+  font-size: 1.3rem;
+  color: var(--color-text-heading);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Más espacio entre elementos */
+  flex-grow: 1; /* Para que la lista ocupe espacio y no se vea pegada arriba */
+}
+
+/* --- Componente ProductCard --- */
+.product-card {
+  display: flex;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg); 
+  padding: 1.25rem; /* Un poco más de padding */
+  gap: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-md); /* Sombras más visibles */
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.product-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* Sombra al hover */
+  transform: translateY(-3px);
+}
+.product-card-img {
+  width: 120px; /* Imágenes un poco más grandes */
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.product-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Espacio entre titulo/cat y precio/rating */
+}
+.product-card-title {
+  color: var(--color-text-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+.product-card-category {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+.product-card-price {
+  color: var(--color-primary); /* Color primario para el precio */
+  font-weight: 800; /* Más negrita */
+  font-size: 1.4rem;
+}
+.product-card-rating {
+  color: var(--color-secondary); /* ¡Color amarillo brillante! */
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* --- Página de Detalle --- */
+.detail-page {
+  flex-grow: 1;
+}
+.detail-page .product-image-container {
+  background: linear-gradient(135deg, var(--color-bg), var(--color-surface)); /* Gradiente sutil */
+  border-radius: var(--border-radius-lg);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.detail-page .detail-img {
+  width: 100%;
+  max-width: 450px; /* Para que no sea demasiado grande en móvil */
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--border-radius-md);
+  background: white; /* Asegurarse de que el fondo de la imagen sea blanco */
+}
+.product-details-content {
+  background: var(--color-surface);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.detail-page h1 {
+  color: var(--color-text-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.detail-brand, .detail-rating, .detail-stock {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.detail-rating {
+  color: var(--color-secondary); /* Color de rating vibrante */
+}
+.detail-price {
+  font-size: 2.5rem; /* Precio más grande y llamativo */
+  font-weight: 800;
+  color: var(--color-primary);
+  margin: 1.5rem 0;
+}
+.detail-description {
+  margin: 1.5rem 0;
+  line-height: 1.7;
+  color: var(--color-text-base);
+}
+.detail-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.detail-buttons button {
+  padding: 1rem;
+}
+.btn-buy {
+  background-color: var(--color-success); 
+  color: white; 
+}
+.btn-buy:hover { 
+  background-color: var(--color-success-hover); 
+}
+.btn-share {
+  background-color: var(--color-accent);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+.btn-share:hover { 
+  background-color: #35A6B8;
+}
+.detail-page .btn-secondary {
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block; /* Para centrar con margin auto */
+}
+
+/* --- Página de Ventas --- */
+.sales-page {
+  flex-grow: 1;
+}
+.sales-page h1 {
+  color: var(--color-text-heading);
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sales-page h1 svg {
+  color: var(--color-primary);
+}
+.sales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+  flex-grow: 1;
+}
+.sale-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 1.5rem;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+}
+.sale-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.sale-item p {
+  margin-bottom: 0.4rem;
+  color: var(--color-text-base);
+}
+.sale-item p:first-child { 
+  color: var(--color-text-heading); 
+  font-weight: 600; 
+  font-size: 1.1rem;
+}
+.product-id-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+.product-id-link:hover {
+  text-decoration: underline;
+}
+.sales-page .btn-home {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+
+/* =========================================
+  MEDIA QUERIES (Para Web/Desktop)
+=========================================
+*/
+@media (min-width: 768px) {
+  .page {
+    padding: 2.5rem 2rem;
+  }
+
+  .results-list {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  
+  .product-card {
+    padding: 1.5rem;
+  }
+  .product-card-img {
+    width: 100%;
+    height: 220px; 
+  }
+
+  .detail-page {
+    grid-template-columns: 1fr 1.5fr; /* Contenido del detalle un poco más grande */
+    gap: 3rem;
+  }
+  .product-image-container {
+    padding: 2rem;
+  }
+  .detail-img {
+    max-width: none; /* Quitamos el max-width en desktop */
+  }
+  .product-details-content {
+    padding: 2rem;
+  }
+}
